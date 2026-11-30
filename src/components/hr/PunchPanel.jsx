@@ -3,7 +3,7 @@ import { useQueryClient } from '@tanstack/react-query';
 import { CheckCircle2, XCircle, Loader2, MapPin, ExternalLink } from 'lucide-react';
 import { base44 } from '@/api/base44Client';
 import CameraCapture from '@/components/hr/CameraCapture';
-import { getPosition, reverseGeocode, mapsUrl } from '@/lib/geo';
+import { getPositionBoa, reverseGeocode, mapsUrl } from '@/lib/geo';
 
 const KIND_LABEL = {
   entrada: 'Entrada',
@@ -16,27 +16,31 @@ export default function PunchPanel({ employee, defaultKind = 'entrada' }) {
   const [busy, setBusy] = useState(false);
   const [result, setResult] = useState(null);
   const [kind, setKind] = useState(defaultKind);
-  const [preview, setPreview] = useState(null);
+  // Localização travada: capturada UMA ÚNICA VEZ ao abrir a tela. Nunca re-buscada.
+  const [loc, setLoc] = useState(null);
   const queryClient = useQueryClient();
 
-  // Pré-busca de localização + endereço para mostrar "Você está em: ..." antes da selfie.
+  // Captura a localização + endereço uma só vez (ao montar). Reusa sempre a mesma.
   useEffect(() => {
     let active = true;
-    setPreview({ loading: true });
-    getPosition().then(async (pos) => {
+    setLoc({ loading: true });
+    (async () => {
+      const pos = await getPositionBoa();
       if (!active) return;
-      if (!pos) { setPreview(null); return; }
+      if (!pos) { setLoc(null); return; }
       const addr = await reverseGeocode(pos.lat, pos.lng);
       if (!active) return;
-      setPreview({
-        loading: false,
-        endereco: addr?.endereco || '',
-        accuracy: pos.accuracy,
+      setLoc({
         lat: pos.lat,
         lng: pos.lng,
+        accuracy: pos.accuracy,
+        rua: addr?.rua || '',
+        bairro: addr?.bairro || '',
+        cidade_uf: addr?.cidade_uf || '',
+        endereco: addr?.endereco || `Lat ${pos.lat.toFixed(5)}, Lng ${pos.lng.toFixed(5)}`,
         lowGps: pos.accuracy > 50,
       });
-    });
+    })();
     return () => { active = false; };
   }, []);
 
@@ -44,13 +48,11 @@ export default function PunchPanel({ employee, defaultKind = 'entrada' }) {
     setBusy(true);
     setResult(null);
     try {
-      const [{ file_uri }, pos] = await Promise.all([
-        base44.integrations.Core.UploadPrivateFile({ file }),
-        getPosition(),
-      ]);
-      const lat = pos?.lat ?? null;
-      const lng = pos?.lng ?? null;
-      const accuracy = pos?.accuracy ?? null;
+      const { file_uri } = await base44.integrations.Core.UploadPrivateFile({ file });
+      // Usa SEMPRE a localização travada. Não chama getPosition de novo aqui.
+      const lat = loc?.lat ?? null;
+      const lng = loc?.lng ?? null;
+      const accuracy = loc?.accuracy ?? null;
       const { data } = await base44.functions.invoke('punchClock', {
         employee_id: employee.id,
         selfie_uri: file_uri,
@@ -61,14 +63,15 @@ export default function PunchPanel({ employee, defaultKind = 'entrada' }) {
       });
       setResult({
         ...data,
-        hasLocation: !!pos,
+        hasLocation: !!loc,
         lat,
         lng,
         accuracy,
-        rua: data?.rua || '—',
-        bairro: data?.bairro || '—',
-        cidade_uf: data?.cidade_uf || '—',
-        endereco: data?.endereco || '',
+        // Mesmo endereço da tela inicial (travado). Nunca busca de novo.
+        rua: loc?.rua || '',
+        bairro: loc?.bairro || '',
+        cidade_uf: loc?.cidade_uf || '',
+        endereco: loc?.endereco || '',
       });
       queryClient.invalidateQueries({ queryKey: ['timeEntries'] });
     } catch (e) {
@@ -82,13 +85,14 @@ export default function PunchPanel({ employee, defaultKind = 'entrada' }) {
     return (
       <div className="flex flex-col items-center gap-3 py-12 text-sm text-muted-foreground">
         <Loader2 className="h-7 w-7 animate-spin text-primary" />
-        Conferindo o rosto… Buscando endereço…
+        Conferindo o rosto…
       </div>
     );
   }
 
   if (result) {
     const ok = result.accepted;
+    const temEndereco = result.hasLocation && (result.endereco || result.rua);
     return (
       <div className="space-y-4 text-center">
         {ok ? <CheckCircle2 className="mx-auto h-14 w-14 text-success" /> : <XCircle className="mx-auto h-14 w-14 text-destructive" />}
@@ -112,15 +116,15 @@ export default function PunchPanel({ employee, defaultKind = 'entrada' }) {
             <dl className="mt-2 space-y-1 break-words text-xs text-foreground/80">
               <div>
                 <span className="text-muted-foreground">Rua: </span>
-                {result.rua || '—'}
+                {result.rua || 'Endereço da captura inicial'}
               </div>
               <div>
                 <span className="text-muted-foreground">Bairro - Cidade/UF: </span>
-                {[result.bairro, result.cidade_uf].filter(Boolean).join(' - ') || '—'}
+                {[result.bairro, result.cidade_uf].filter(Boolean).join(' - ') || 'Endereço da captura inicial'}
               </div>
               <div>
                 <span className="text-muted-foreground">Precisão: </span>
-                {result.accuracy != null ? `${result.accuracy} metros` : '—'}
+                {result.accuracy != null ? `${result.accuracy} metros` : 'Endereço da captura inicial'}
               </div>
             </dl>
             {result.accuracy != null && result.accuracy > 50 && (
@@ -150,20 +154,20 @@ export default function PunchPanel({ employee, defaultKind = 'entrada' }) {
 
   return (
     <div className="space-y-4">
-      {preview && (
+      {loc && (
         <div className="rounded-2xl border border-border bg-white/5 p-3 text-left">
           <p className="flex items-center gap-2 text-xs font-semibold">
             <MapPin className="h-4 w-4 text-primary" /> Você está em:
           </p>
-          {preview.loading ? (
+          {loc.loading ? (
             <p className="mt-1 text-xs text-muted-foreground">Buscando endereço...</p>
           ) : (
-            <p className="mt-1 break-words text-xs text-foreground/80">{preview.endereco || '—'}</p>
+            <p className="mt-1 break-words text-xs text-foreground/80">{loc.endereco || 'Endereço da captura inicial'}</p>
           )}
-          {preview.accuracy != null && (
-            <p className="mt-1 text-xs text-muted-foreground">Precisão: {preview.accuracy}m</p>
+          {loc.accuracy != null && (
+            <p className="mt-1 text-xs text-muted-foreground">Precisão: {loc.accuracy}m</p>
           )}
-          {preview.lowGps && (
+          {loc.lowGps && (
             <p className="mt-1 text-xs font-medium text-warning">⚠ Ligue o GPS para localização exata</p>
           )}
         </div>

@@ -17,6 +17,22 @@ export function getPosition() {
   });
 }
 
+/** Captura uma localização BOA: até 3 tentativas, só aceita precisão <= 100m.
+ *  Descarta o fallback por IP (precisão enorme, ex.: 40000m) — nunca devolve 40000m.
+ *  Retorna a melhor posição encontrada ou null. */
+export async function getPositionBoa(maxTentativas = 3) {
+  if (!('geolocation' in navigator)) return null;
+  let melhor = null;
+  for (let i = 0; i < maxTentativas; i++) {
+    const pos = await getPosition();
+    if (!pos) continue;
+    if (pos.accuracy <= 100) return pos; // GPS bom — usa direto.
+    if (!melhor || pos.accuracy < melhor.accuracy) melhor = pos;
+  }
+  // Nenhuma <= 100m. Mantém só se for GPS real (precisão < 5000m); IP vira null.
+  return melhor && melhor.accuracy < 5000 ? melhor : null;
+}
+
 /** Dispara o pedido de permissão de localização. Retorna 'granted' | 'denied' | 'unavailable'. */
 export function requestGeoPermission() {
   return new Promise((resolve) => {
