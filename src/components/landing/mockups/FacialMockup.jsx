@@ -1,4 +1,8 @@
 import { Link } from 'react-router-dom';
+import { Image } from '@/components/ui/image';
+
+const FACE_URL =
+  'https://media.base44.com/images/public/6ad9f17a4227cd1a92e98f25/8c1da1971d6649293453e819b5a9f96b_generated_image.png';
 
 export default function FacialMockup({ to }) {
   return (
@@ -10,8 +14,13 @@ export default function FacialMockup({ to }) {
             <span>Reconhecimento facial</span>
           </div>
           <div className="mku-face">
+            <Image
+              src={FACE_URL}
+              alt="Funcionário fazendo registro de ponto por reconhecimento facial"
+              fittingType="fill"
+              className="mku-face-photo"
+            />
             <div className="mku-face-grid" />
-            <div className="mku-face-avatar" />
             <div className="mku-face-scan" />
             <div className="mku-face-check">✓ Autenticado</div>
           </div>
