@@ -12,7 +12,7 @@ const BLOQUEADOS = [
 ];
 
 const LIBERADOS = [
-  'Funcionários ilimitados',
+  'Até 50 funcionários por empresa',
   'Ponto facial ilimitado com prova de vida',
   'Todos os PDFs com validade jurídica',
   'Proteção contra processo trabalhista',

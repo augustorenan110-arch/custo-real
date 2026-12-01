@@ -140,11 +140,14 @@ export default function Planos() {
                 <p className="mt-2 text-[11px] leading-relaxed text-muted-foreground">{p.copy}</p>
               )}
               <ul className="mt-4 space-y-2 text-xs text-foreground/75">
-                {p.perks.map((x) => (
-                  <li key={x} className="flex gap-2">
-                    <Check className="mt-0.5 h-3.5 w-3.5 shrink-0 text-success" /> {x}
-                  </li>
-                ))}
+                {p.perks.map((x) => {
+                  const item = typeof x === 'string' ? { text: x } : x;
+                  return (
+                    <li key={item.text} className={`flex gap-2 ${item.highlight ? 'font-bold text-foreground' : ''}`}>
+                      <Check className="mt-0.5 h-3.5 w-3.5 shrink-0 text-success" /> {item.text}
+                    </li>
+                  );
+                })}
               </ul>
               <Button
                 className="mt-5 w-full"

@@ -34,10 +34,10 @@ export const PLANS = [
     monthly: { priceId: 'custo_real_premium_monthly', price: 59.9, label: 'R$ 59,90/mês' },
     yearly: { priceId: 'custo_real_premium_yearly', price: 597, label: 'R$ 597/ano' },
     limite_funcionarios: 50,
-    limite_label: 'Até 50 funcionários',
+    limite_label: 'Até 50 funcionários por empresa',
     cta: 'Começar',
     perks: [
-      'Funcionários e batidas ilimitadas (até 50)',
+      'Até 50 funcionários por empresa',
       'Simulador de rescisão ilimitado',
       'Relatório para contador em PDF/Excel',
       'Alerta inteligente de passivo',
@@ -52,13 +52,13 @@ export const PLANS = [
     monthly: { priceId: 'custo_real_empresarial_monthly', price: 99.9, label: 'R$ 99,90/mês' },
     yearly: { priceId: 'custo_real_empresarial_yearly', price: 997, label: 'R$ 997/ano' },
     limite_funcionarios: null,
-    limite_label: 'Funcionários ILIMITADOS',
+    limite_label: 'Cadastro ilimitado de funcionários',
     cta: 'QUERO ILIMITADO',
     copy: 'Chega de travar seu crescimento. Cadastre quantos funcionários quiser, sem limite e sem pagar por funcionário.',
     footerCopy:
       'Por menos de R$ 3,33 por dia, você libera sua empresa inteira. É menos que um café. E evita um passivo trabalhista de milhares de reais.',
     perks: [
-      'Funcionários ILIMITADOS',
+      { text: 'Cadastro ilimitado de funcionários', highlight: true },
       'Tudo do Premium',
       'Liberação ilimitada para adicionar funcionários sem travar',
       'Relatórios avançados + Exportação ilimitada',

@@ -52,11 +52,14 @@ export default function PlansSection({ startTo }) {
         )}
 
         <ul className="mt-4 space-y-2.5 text-left text-sm text-foreground/75">
-          {plan.perks.map((p) => (
-            <li key={p} className="flex items-start gap-2">
-              <Check className="mt-0.5 h-4 w-4 shrink-0 text-save-tech" /> {p}
-            </li>
-          ))}
+          {plan.perks.map((p) => {
+            const item = typeof p === 'string' ? { text: p } : p;
+            return (
+              <li key={item.text} className={`flex items-start gap-2 ${item.highlight ? 'font-bold text-foreground' : ''}`}>
+                <Check className="mt-0.5 h-4 w-4 shrink-0 text-save-tech" /> {item.text}
+              </li>
+            );
+          })}
         </ul>
 
         <Link
