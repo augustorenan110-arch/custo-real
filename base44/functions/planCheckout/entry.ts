@@ -10,6 +10,8 @@ const PLANS = {
   custo_real_starter_yearly: 'starter',
   custo_real_premium_monthly: 'premium',
   custo_real_premium_yearly: 'premium',
+  custo_real_empresarial_monthly: 'empresarial',
+  custo_real_empresarial_yearly: 'empresarial',
 };
 
 export default async function (req: Request): Promise<Response> {

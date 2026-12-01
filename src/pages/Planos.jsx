@@ -1,27 +1,24 @@
 import { useEffect, useState } from 'react';
-import { Link } from 'react-router-dom';
 import { useQueryClient } from '@tanstack/react-query';
-import { Check, Sparkles, Crown, Loader2 } from 'lucide-react';
+import { Check, Crown, Infinity as InfinityIcon, Loader2, Zap } from 'lucide-react';
 import { base44 } from '@/api/base44Client';
 import { Button } from '@/components/ui/button';
 import { useMe } from '@/hooks/useMe';
-import { useCompany } from '@/hooks/useHr';
+import { useCompany, useEmployees } from '@/hooks/useHr';
 import { useToast } from '@/components/ui/use-toast';
 import { PLANS, planLabel, trialDaysLeft, isTrialActive } from '@/lib/plan';
-
-const TRIAL_CARD = {
-  name: 'TESTE 7 DIAS PREMIUM',
-  tagline: 'Conheça tudo antes de decidir',
-  perks: ['7 dias de PREMIUM completo', '3 funcionários no teste', '100 batidas de ponto', 'Sem cartão de crédito'],
-};
+import PlanoAtualCard from '@/components/plan/PlanoAtualCard';
 
 export default function Planos() {
   const { data: me } = useMe();
   const { data: company } = useCompany();
+  const { data: employees = [] } = useEmployees();
   const { toast } = useToast();
   const queryClient = useQueryClient();
   const [cycle, setCycle] = useState('monthly');
   const [busy, setBusy] = useState('');
+
+  const ativos = employees.filter((e) => e.active !== false);
 
   useEffect(() => {
     const params = new URLSearchParams(window.location.search);
@@ -77,11 +74,11 @@ export default function Planos() {
           {company ? planLabel(company) : 'Escolha o plano da sua empresa.'}
         </p>
         {isTrialActive(company) && (
-          <p className="mt-1 text-xs text-primary">
-            Faltam {trialDaysLeft(company)} dia(s) do seu teste PREMIUM.
-          </p>
+          <p className="mt-1 text-xs text-primary">Faltam {trialDaysLeft(company)} dia(s) do seu teste PREMIUM.</p>
         )}
       </div>
+
+      {company && <PlanoAtualCard company={company} usados={ativos.length} />}
 
       <div className="flex justify-center">
         <div className="glass inline-flex rounded-full p-1 text-sm">
@@ -103,48 +100,45 @@ export default function Planos() {
       </div>
 
       <div className="grid gap-3 lg:grid-cols-3">
-        <div className="glass rounded-2xl p-5">
-          <Sparkles className="h-5 w-5 text-primary" strokeWidth={1.7} />
-          <h2 className="mt-3 text-sm font-semibold">{TRIAL_CARD.name}</h2>
-          <p className="text-xs text-muted-foreground">{TRIAL_CARD.tagline}</p>
-          <p className="mt-4 font-display text-3xl font-bold">R$ 0</p>
-          <p className="text-xs text-muted-foreground">7 dias · depois a partir de R$ 29,90/mês</p>
-          <ul className="mt-4 space-y-2 text-xs text-foreground/75">
-            {TRIAL_CARD.perks.map((p) => (
-              <li key={p} className="flex gap-2">
-                <Check className="mt-0.5 h-3.5 w-3.5 shrink-0 text-success" /> {p}
-              </li>
-            ))}
-          </ul>
-          <Button asChild variant="outline" className="mt-5 w-full">
-            <Link to="/painel">Usar o teste agora</Link>
-          </Button>
-        </div>
-
         {PLANS.map((p) => {
           const price = p[cycle];
+          const isEmpresarial = p.id === 'empresarial';
+          const isPremium = p.id === 'premium';
           return (
             <div
               key={p.id}
-              className={`glass relative rounded-2xl p-5 ${p.popular ? 'border-primary/50 glow' : ''}`}
+              className={`glass relative flex flex-col rounded-2xl p-5 ${
+                isPremium ? 'border-primary/50 glow' : isEmpresarial ? 'border-amber-400/40' : ''
+              }`}
             >
-              {p.popular && (
-                <span className="absolute -top-2.5 left-5 rounded-full bg-primary px-3 py-0.5 text-[11px] font-semibold text-primary-foreground">
-                  Mais popular
+              {p.badge && (
+                <span
+                  className={`absolute -top-2.5 left-5 rounded-full px-3 py-0.5 text-[11px] font-semibold ${
+                    isEmpresarial ? 'bg-amber-400 text-black' : 'bg-primary text-primary-foreground'
+                  }`}
+                >
+                  {p.badge}
                 </span>
               )}
-              <Crown className={`h-5 w-5 ${p.popular ? 'text-primary' : 'text-muted-foreground'}`} strokeWidth={1.7} />
-              <h2 className="mt-3 text-sm font-semibold">{p.name}</h2>
+              <div className="flex items-center gap-2">
+                {isEmpresarial ? (
+                  <InfinityIcon className="h-5 w-5 text-amber-400" />
+                ) : isPremium ? (
+                  <Crown className="h-5 w-5 text-primary" />
+                ) : (
+                  <Zap className="h-5 w-5 text-muted-foreground" />
+                )}
+                <h2 className="text-sm font-semibold">{p.name}</h2>
+              </div>
               <p className="text-xs text-muted-foreground">{p.tagline}</p>
               <p className="mt-4 font-display text-3xl font-bold">{price.label.split('/')[0]}</p>
               <p className="text-xs text-muted-foreground">
                 {price.label.split('/')[1] ? `por ${price.label.split('/')[1]}` : ''}
-                {price.offer ? ` · ${price.offer}` : ''}
               </p>
-              <p className="mt-2 text-[11px] text-muted-foreground">
-                {p.limite_funcionarios ? `${p.limite_funcionarios} funcionários` : 'Funcionários ilimitados'} ·{' '}
-                {p.punches}
-              </p>
+              <p className="mt-2 text-[11px] font-semibold text-foreground/80">{p.limite_label}</p>
+              {isEmpresarial && p.copy && (
+                <p className="mt-2 text-[11px] leading-relaxed text-muted-foreground">{p.copy}</p>
+              )}
               <ul className="mt-4 space-y-2 text-xs text-foreground/75">
                 {p.perks.map((x) => (
                   <li key={x} className="flex gap-2">
@@ -154,13 +148,15 @@ export default function Planos() {
               </ul>
               <Button
                 className="mt-5 w-full"
-                variant={p.popular ? 'default' : 'outline'}
+                variant={isEmpresarial ? 'default' : isPremium ? 'default' : 'outline'}
                 disabled={busy === price.priceId}
                 onClick={() => subscribe(p.id, price.priceId)}
               >
                 {busy === price.priceId && <Loader2 className="h-4 w-4 animate-spin" />} Assinar {p.name}
               </Button>
-              <p className="mt-2 text-center text-[10px] text-muted-foreground">{price.priceId}</p>
+              {isEmpresarial && p.footerCopy && (
+                <p className="mt-2 text-[10px] leading-relaxed text-muted-foreground">{p.footerCopy}</p>
+              )}
             </div>
           );
         })}

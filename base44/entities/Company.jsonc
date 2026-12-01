@@ -120,7 +120,8 @@
         "gratis_7dias",
         "trial_premium",
         "starter",
-        "premium"
+        "premium",
+        "empresarial"
       ]
     },
     "status_assinatura": {

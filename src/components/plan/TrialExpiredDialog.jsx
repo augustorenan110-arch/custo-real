@@ -24,7 +24,7 @@ export default function TrialExpiredDialog({ open }) {
             <p className="text-sm font-semibold">STARTER</p>
             <p className="mt-1 font-display text-2xl font-bold">R$ 29,90</p>
             <p className="text-[11px] text-muted-foreground">por mês · ou R$ 297/ano</p>
-            <p className="mt-2 text-xs text-foreground/75">10 funcionários · 1.000 batidas · PDF do espelho</p>
+            <p className="mt-2 text-xs text-foreground/75">5 funcionários · 1.000 batidas · PDF do espelho</p>
             <Button asChild className="mt-3 w-full" variant="outline">
               <Link to="/planos">Assinar STARTER</Link>
             </Button>
@@ -33,7 +33,7 @@ export default function TrialExpiredDialog({ open }) {
             <p className="text-sm font-semibold">PREMIUM</p>
             <p className="mt-1 font-display text-2xl font-bold">R$ 59,90</p>
             <p className="text-[11px] text-muted-foreground">por mês · ou R$ 597/ano (R$ 497 vitalício)</p>
-            <p className="mt-2 text-xs text-foreground/75">Ilimitado · rescisão · ranking de custo real · contador</p>
+            <p className="mt-2 text-xs text-foreground/75">Até 50 funcionários · rescisão · ranking de custo real · contador</p>
             <Button asChild className="mt-3 w-full">
               <Link to="/planos">Assinar {premium.name}</Link>
             </Button>

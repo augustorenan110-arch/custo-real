@@ -2,7 +2,8 @@ import { useState } from 'react';
 import { Plus, Users, Lock } from 'lucide-react';
 import { useMe } from '@/hooks/useMe';
 import { useEmployees, useCompany } from '@/hooks/useHr';
-import { limiteAtingido, trialDaysLeft } from '@/lib/plan';
+import { limiteAtingido, mensagemLimite } from '@/lib/plan';
+import { Link } from 'react-router-dom';
 import { useSuperAdmin } from '@/hooks/useSuperAdmin';
 import { Button } from '@/components/ui/button';
 import EmployeeForm from '@/components/hr/EmployeeForm';
@@ -10,7 +11,7 @@ import EmployeeDetail from '@/components/hr/EmployeeDetail';
 import EmployeeRow from '@/components/hr/EmployeeRow';
 import RemoveEmployeeDialog from '@/components/hr/RemoveEmployeeDialog';
 import TrialCountdown from '@/components/plan/TrialCountdown';
-import PaywallModal from '@/components/PaywallModal';
+
 
 export default function Employees() {
   const { data: me, isLoading: loadingMe } = useMe();
@@ -20,7 +21,6 @@ export default function Employees() {
   const [creating, setCreating] = useState(false);
   const [selectedId, setSelectedId] = useState(null);
   const [removendo, setRemovendo] = useState(null);
-  const [paywall, setPaywall] = useState(false);
 
   if (loadingMe) return <p className="text-sm text-muted-foreground">Carregando…</p>;
   if (me?.role !== 'admin') {
@@ -49,15 +49,22 @@ export default function Employees() {
         )}
       </div>
 
-      {bloqueado && (
-        <button
-          type="button"
-          onClick={() => setPaywall(true)}
-          className="flex w-full items-center justify-center gap-2 rounded-xl bg-[#1E293B] p-4 text-xs font-semibold text-[#94A3B8] transition hover:text-white"
-        >
-          <Lock className="h-4 w-4" /> Limite do plano grátis atingido - Desbloqueie por R$59,90
-        </button>
-      )}
+      {bloqueado && (() => {
+        const msg = mensagemLimite(company);
+        return (
+          <div className="glass rounded-2xl border border-warning/40 p-4 text-center">
+            <Lock className="mx-auto h-5 w-5 text-warning" />
+            <p className="mt-2 text-sm font-semibold text-foreground">{msg?.titulo}</p>
+            <p className="mt-1 text-xs text-muted-foreground">{msg?.corpo}</p>
+            <Link
+              to="/planos"
+              className="mt-3 inline-flex h-10 items-center gap-2 rounded-xl bg-primary px-4 text-sm font-bold text-primary-foreground transition hover:bg-primary/90"
+            >
+              Fazer Upgrade
+            </Link>
+          </div>
+        );
+      })()}
 
       {isLoading && <p className="text-sm text-muted-foreground">Carregando…</p>}
       {!isLoading && employees.length === 0 && (
@@ -85,13 +92,6 @@ export default function Employees() {
         }}
       />
 
-      <PaywallModal
-        open={paywall}
-        onClose={() => setPaywall(false)}
-        companyId={company?.id}
-        email={me?.email}
-        daysLeft={trialDaysLeft(company)}
-      />
     </div>
   );
 }

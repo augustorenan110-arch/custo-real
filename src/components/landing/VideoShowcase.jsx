@@ -10,7 +10,7 @@ export default function VideoShowcase() {
         <span className="inline-flex items-center gap-2 rounded-full border border-primary/40 bg-primary/10 px-3 py-1.5 text-[11px] font-semibold uppercase tracking-[0.2em] text-primary">
           <ScanFace className="h-3.5 w-3.5" aria-hidden="true" /> Apresentação
         </span>
-        <h2 id="showcase-title" className="font-tech mt-5 text-2xl font-bold sm:text-3xl">Veja o Custo Real em ação</h2>
+        <h2 id="showcase-title" className="font-tech mt-5 text-2xl font-bold sm:text-3xl">Conheça o Custo Real</h2>
         <p className="mx-auto mt-3 max-w-2xl text-sm leading-relaxed text-muted-foreground">
           Ponto facial, visão dos custos e simulação de demissão em um só lugar.
         </p>

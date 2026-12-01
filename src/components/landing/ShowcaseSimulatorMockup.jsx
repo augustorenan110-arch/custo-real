@@ -44,9 +44,13 @@ export default function ShowcaseSimulatorMockup({ to }) {
               </div>
             </div>
             {/* Total em destaque */}
-            <div className="rounded-lg bg-[#1E40AF] px-2 py-1.5 text-center">
+            <div className="rounded-lg bg-[#2563EB] px-2 py-1.5 text-center">
               <div className="text-[6px] font-semibold uppercase tracking-wide text-blue-200">Total da Rescisão</div>
               <div className="text-[11px] font-bold text-white">R$ 14.190,00</div>
+            </div>
+            {/* Selo Sem Surpresas */}
+            <div className="flex items-center justify-center gap-1 rounded-md bg-gray-100 py-0.5 text-[6px] font-semibold uppercase tracking-wide text-gray-500">
+              ✓ Sem Surpresas
             </div>
             {/* Botão */}
             <Link to={to} className="mt-auto flex items-center justify-center rounded-lg bg-[#22C55E] py-1.5 text-[7px] font-bold text-white">

@@ -112,7 +112,9 @@ export default function AppShell() {
       ? 'PREMIUM - 7 dias'
       : company?.plano_atual === 'starter'
         ? 'STARTER'
-        : 'PREMIUM';
+        : company?.plano_atual === 'empresarial'
+          ? 'EMPRESARIAL'
+          : 'PREMIUM';
   const extrasNav = [
     { to: '/ranking', label: 'Ranking Custo Real', icon: Trophy },
     { to: '/rescisao', label: 'Simular Rescisão', icon: Calculator },
