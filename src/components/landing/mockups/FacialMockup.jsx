@@ -12,13 +12,13 @@ export default function FacialMockup({ to }) {
           <div className="mku-face">
             <div className="mku-face-grid" />
             <div className="mku-face-avatar" />
-            <div className="mku-face-ring" />
             <div className="mku-face-scan" />
             <div className="mku-face-check">✓ Autenticado</div>
           </div>
           <div className="mku-facial-ft">Correspondência 98,7% • Verificado</div>
         </div>
       </div>
+      <div className="mku-facial-ring" aria-hidden="true" />
     </Link>
   );
 }
