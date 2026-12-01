@@ -43,57 +43,6 @@
   .landing-page .pg2-card.pg2-play .pg2-copy { animation: none; }
   .landing-page .pg2-photo, .landing-page .pg2-scene { transition: none; }
 }
-/* 3º card — Simulador de Demissão — visual dark premium dedicado */
-.landing-page .sim3-card {
-  border-radius: 24px;
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  background: linear-gradient(160deg, #0A0F1E 0%, #111A33 100%);
-  box-shadow: 0px 20px 50px rgba(0, 0, 0, 0.5);
-  transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
-}
-.landing-page .sim3-card:hover {
-  transform: translateY(-4px);
-  border-color: #3B82F6;
-  box-shadow: 0px 24px 60px rgba(0, 0, 0, 0.55), 0 0 24px rgba(59, 130, 246, 0.35);
-}
-.landing-page .sim3-glow {
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  height: 1px;
-  background: linear-gradient(90deg, transparent, #3B82F6, transparent);
-  z-index: 1;
-}
-.landing-page .sim3-circuit {
-  position: absolute;
-  inset: 0;
-  opacity: 0.1;
-  pointer-events: none;
-  background-image:
-    linear-gradient(rgba(59, 130, 246, 0.5) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(59, 130, 246, 0.5) 1px, transparent 1px);
-  background-size: 28px 28px;
-  z-index: 0;
-}
-.landing-page .sim3-badge {
-  position: absolute;
-  top: 16px;
-  right: 16px;
-  z-index: 2;
-  background: #b8860b;
-  color: #000;
-  font-size: 11px;
-  font-weight: 700;
-  padding: 3px 8px;
-  border-radius: 6px;
-  letter-spacing: 0.04em;
-}
-.landing-page .sim3-name { margin: 0; font-family: var(--font-heading); font-size: clamp(26px, 9cqi, 34px); font-weight: 700; line-height: 1.15; letter-spacing: -0.5px; overflow-wrap: break-word; }
-.landing-page .sim3-name a { color: #FFFFFF; }
-.landing-page .sim3-name a:hover { color: #FFFFFF; text-decoration: none; }
-.landing-page .sim3-copy { margin: 0; font-size: 16px; line-height: 1.5; color: #CBD5E1; }
-
 @keyframes pg2-grow { from { transform: scale(0); } }
 @keyframes pg2-settle { from { transform: scale(1.25); } }
 @keyframes pg2-fade { from { opacity: 0; } }
