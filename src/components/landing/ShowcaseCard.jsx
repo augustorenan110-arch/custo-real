@@ -16,7 +16,7 @@ export default function ShowcaseCard({ item, index }) {
         observer.unobserve(entry.target);
       });
     }, { threshold: 0.2 });
-    observer.observe(card.current);
+    if (card.current) observer.observe(card.current);
     return () => observer.disconnect();
   }, []);
   const toggleOnTouch = (event) => {
