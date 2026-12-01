@@ -43,36 +43,25 @@
   .landing-page .pg2-card.pg2-play .pg2-copy { animation: none; }
   .landing-page .pg2-photo, .landing-page .pg2-scene { transition: none; }
 }
-/* 3º card — combina os 3 cards em um slideshow animado (gif CSS, mesmo estilo dos demais) */
-.landing-page .sim-combo {
-  position: absolute;
-  inset: 0;
-  display: block;
-  border-radius: inherit;
-  overflow: hidden;
-}
-.landing-page .sim-combo-stage {
-  position: absolute;
-  inset: 0;
-}
-.landing-page .sim-combo-slide {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: contain;
+/* Entrada escalonada (fade-in subindo, 0.2s entre cada) + hover (levanta 4px + borda azul) */
+.landing-page .pg2-item {
   opacity: 0;
-  transform: scale(1.05);
-  transition: opacity 0.9s ease;
-  will-change: opacity;
+  transform: translateY(18px);
+  transition: opacity 0.7s ease, transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
 }
-.landing-page .sim-combo-slide.is-active {
+.landing-page .pg2-item.pg2-play {
   opacity: 1;
-  animation: sim-combo-kenburns 6s ease-in-out both;
+  transform: translateY(0);
 }
-@keyframes sim-combo-kenburns {
-  from { transform: scale(1); }
-  to { transform: scale(1.05); }
+.landing-page .pg2-item:nth-child(2) { transition-delay: 0.2s; }
+.landing-page .pg2-item:nth-child(3) { transition-delay: 0.4s; }
+@media (hover: hover) {
+  .landing-page .pg2-card { transition: transform 0.35s ease; will-change: transform; }
+  .landing-page .pg2-card:hover { transform: translateY(-4px); }
+  .landing-page .pg2-card:hover .pg2-media { border-color: hsl(var(--primary)); box-shadow: 0 0 26px -6px hsl(var(--primary) / 0.55); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .landing-page .pg2-item { opacity: 1; transform: none; transition: none; }
 }
 
 @keyframes pg2-grow { from { transform: scale(0); } }

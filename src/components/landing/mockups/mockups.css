@@ -1,0 +1,345 @@
+/* ===== Mockups animados (gif CSS tecnológico) — mesmos cards, imagens vivas ===== */
+.landing-page .mku {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: inherit;
+}
+
+/* Telefone (facial / rescisão) */
+.landing-page .mku-phone {
+  position: relative;
+  height: 95%;
+  aspect-ratio: 9 / 19;
+  border-radius: 16px;
+  background: linear-gradient(160deg, #0b1226, #0f1a3a);
+  border: 1px solid rgba(59, 130, 246, 0.35);
+  box-shadow: 0 18px 50px -26px rgba(59, 130, 246, 0.55), inset 0 0 0 2px rgba(255, 255, 255, 0.03);
+  overflow: hidden;
+}
+.landing-page .mku-phone::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 5px;
+  transform: translateX(-50%);
+  width: 32%;
+  height: 7px;
+  border-radius: 0 0 8px 8px;
+  background: #000;
+  z-index: 6;
+}
+/* Brilho passando na borda a cada 4s */
+.landing-page .mku-phone::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  background: linear-gradient(115deg, transparent 38%, rgba(59, 130, 246, 0.4) 50%, transparent 62%);
+  background-size: 280% 100%;
+  background-position: 200% 0;
+  animation: mku-edge 4s ease-in-out infinite;
+  mix-blend-mode: screen;
+  z-index: 7;
+}
+@keyframes mku-edge {
+  0% { background-position: 200% 0; }
+  60%, 100% { background-position: -120% 0; }
+}
+.landing-page .mku-screen {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  padding: 18px 9px 10px;
+}
+
+/* ---- Card 01: Ponto Facial ---- */
+.landing-page .mku-facial-screen { align-items: center; justify-content: center; gap: 8px; }
+.landing-page .mku-facial-hd {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 7px;
+  font-weight: 600;
+  color: #cbd5e1;
+}
+.landing-page .mku-facial-ic {
+  width: 12px;
+  height: 12px;
+  border-radius: 4px;
+  background: #2563eb;
+}
+.landing-page .mku-face {
+  position: relative;
+  width: 64%;
+  aspect-ratio: 1 / 1;
+  border-radius: 50%;
+  background: radial-gradient(circle at 50% 38%, #1e293b, #0b1226);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+.landing-page .mku-face-grid {
+  position: absolute;
+  inset: 0;
+  background-image: linear-gradient(rgba(59, 130, 246, 0.28) 1px, transparent 1px), linear-gradient(90deg, rgba(59, 130, 246, 0.28) 1px, transparent 1px);
+  background-size: 12px 12px;
+  opacity: 0.55;
+}
+.landing-page .mku-face-avatar {
+  position: relative;
+  width: 55%;
+  height: 55%;
+}
+.landing-page .mku-face-avatar::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 60%;
+  height: 60%;
+  border-radius: 50%;
+  background: linear-gradient(180deg, #94a3b8, #475569);
+}
+.landing-page .mku-face-avatar::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 115%;
+  height: 55%;
+  border-radius: 50% 50% 0 0;
+  background: linear-gradient(180deg, #64748b, #33415a);
+}
+.landing-page .mku-face-ring {
+  position: absolute;
+  inset: -7%;
+  border: 2px solid rgba(37, 99, 235, 0.7);
+  border-radius: 50%;
+  animation: mku-pulse 2.6s ease-in-out infinite;
+}
+.landing-page .mku-face-scan {
+  position: absolute;
+  left: 6%;
+  right: 6%;
+  height: 3px;
+  border-radius: 3px;
+  background: linear-gradient(90deg, transparent, #3b82f6, transparent);
+  box-shadow: 0 0 12px 2px rgba(59, 130, 246, 0.7);
+  top: 12%;
+  animation: mku-scan 3s ease-in-out infinite;
+}
+.landing-page .mku-face-check {
+  position: absolute;
+  bottom: 6%;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 7px;
+  font-weight: 700;
+  color: #22c55e;
+  background: rgba(34, 197, 94, 0.12);
+  border: 1px solid rgba(34, 197, 94, 0.5);
+  padding: 2px 6px;
+  border-radius: 999px;
+  white-space: nowrap;
+  opacity: 0;
+  animation: mku-check 3s ease-in-out infinite;
+}
+.landing-page .mku-facial-ft { font-size: 6.5px; color: #94a3b8; }
+@keyframes mku-scan { 0%, 100% { top: 12%; } 50% { top: 86%; } }
+@keyframes mku-pulse { 0%, 100% { transform: scale(1); opacity: 0.6; } 50% { transform: scale(1.06); opacity: 1; } }
+@keyframes mku-check { 0%, 45% { opacity: 0; } 70%, 92% { opacity: 1; } 100% { opacity: 0; } }
+
+/* ---- Card 02: Dashboard de Custo ---- */
+.landing-page .mku-laptop {
+  position: relative;
+  width: 92%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.landing-page .mku-dash {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  border-radius: 9px;
+  background: linear-gradient(160deg, #0b1226, #0f1a3a);
+  border: 1px solid rgba(59, 130, 246, 0.3);
+  box-shadow: 0 18px 50px -24px rgba(59, 130, 246, 0.5);
+  padding: 7px 9px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  overflow: hidden;
+}
+.landing-page .mku-dash-hd {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 7px;
+  font-weight: 600;
+  color: #cbd5e1;
+}
+.landing-page .mku-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #2563eb;
+  box-shadow: 0 0 8px #2563eb;
+  animation: mku-blink 1.6s ease-in-out infinite;
+}
+.landing-page .mku-dash-chart {
+  display: flex;
+  gap: 6px;
+  height: 44%;
+  align-items: stretch;
+}
+.landing-page .mku-bars {
+  display: flex;
+  align-items: flex-end;
+  gap: 3px;
+  flex: 1;
+  height: 100%;
+}
+.landing-page .mku-bars span {
+  flex: 1;
+  background: linear-gradient(180deg, #3b82f6, #1e3a8a);
+  border-radius: 2px 2px 0 0;
+  transform-origin: bottom;
+  transform: scaleY(0);
+  animation: mku-bar 2.4s ease-in-out infinite;
+}
+.landing-page .mku-line { flex: 1; height: 100%; }
+.landing-page .mku-line-path {
+  fill: none;
+  stroke: #38bdf8;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 100;
+  stroke-dashoffset: 100;
+  animation: mku-draw 2.6s ease-in-out infinite;
+}
+.landing-page .mku-dash-stats {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 3px 8px;
+  font-size: 6.5px;
+  color: #94a3b8;
+}
+.landing-page .mku-dash-stats b { color: #fff; font-weight: 700; font-variant-numeric: tabular-nums; }
+.landing-page .mku-ok { color: #22c55e; }
+.landing-page .mku-dash-base {
+  width: 124%;
+  height: 6px;
+  background: linear-gradient(#1e293b, #0b1226);
+  border-radius: 0 0 10px 10px;
+}
+@keyframes mku-bar { 0% { transform: scaleY(0); opacity: 0; } 30%, 80% { transform: scaleY(1); opacity: 1; } 100% { transform: scaleY(0); opacity: 0; } }
+@keyframes mku-draw { 0% { stroke-dashoffset: 100; opacity: 0; } 12% { opacity: 1; } 55%, 90% { stroke-dashoffset: 0; opacity: 1; } 100% { stroke-dashoffset: 0; opacity: 0; } }
+@keyframes mku-blink { 0%, 100% { opacity: 0.4; transform: scale(1); } 50% { opacity: 1; transform: scale(1.2); } }
+
+/* ---- Card 03: Simulador de Demissão ---- */
+.landing-page .mku-resc-screen { gap: 7px; padding: 20px 9px 11px; align-items: stretch; }
+.landing-page .mku-resc-particles {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+.landing-page .mku-resc-particles span {
+  position: absolute;
+  bottom: -12%;
+  width: 1px;
+  height: 32%;
+  background: linear-gradient(rgba(59, 130, 246, 0.6), transparent);
+  animation: mku-rise 4s linear infinite;
+}
+.landing-page .mku-resc-pill {
+  position: relative;
+  align-self: flex-start;
+  font-size: 6.5px;
+  font-weight: 700;
+  color: #fecaca;
+  background: rgba(220, 38, 38, 0.15);
+  border: 1px solid rgba(220, 38, 38, 0.5);
+  padding: 2px 6px;
+  border-radius: 999px;
+  animation: mku-pulse-soft 2.2s ease-in-out infinite;
+}
+.landing-page .mku-resc-value {
+  position: relative;
+  font-size: 15px;
+  font-weight: 800;
+  color: #ef4444;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.02em;
+}
+.landing-page .mku-resc-label {
+  position: relative;
+  font-size: 6.5px;
+  color: #94a3b8;
+  text-align: center;
+  margin-top: -2px;
+}
+.landing-page .mku-resc-list {
+  position: relative;
+  list-style: none;
+  margin: 4px 0 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+.landing-page .mku-resc-list li {
+  font-size: 6.5px;
+  color: #cbd5e1;
+  opacity: 0;
+  animation: mku-listin 5s ease-in-out infinite;
+}
+.landing-page .mku-resc-btn {
+  position: relative;
+  margin-top: auto;
+  text-align: center;
+  font-size: 7.5px;
+  font-weight: 700;
+  color: #fff;
+  background: #2563eb;
+  border-radius: 999px;
+  padding: 5px;
+  overflow: hidden;
+}
+.landing-page .mku-resc-btn::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(100deg, transparent, rgba(255, 255, 255, 0.5), transparent);
+  transform: translateX(-120%);
+  animation: mku-shimmer 3s ease-in-out infinite;
+}
+@keyframes mku-pulse-soft { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.03); } }
+@keyframes mku-listin { 0% { opacity: 0; transform: translateY(5px); } 16%, 78% { opacity: 1; transform: none; } 100% { opacity: 0; } }
+@keyframes mku-shimmer { 0% { transform: translateX(-120%); } 55%, 100% { transform: translateX(120%); } }
+@keyframes mku-rise { 0% { transform: translateY(0); opacity: 0; } 20% { opacity: 1; } 100% { transform: translateY(-380%); opacity: 0; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .landing-page .mku-phone::after,
+  .landing-page .mku-face-ring,
+  .landing-page .mku-face-scan,
+  .landing-page .mku-face-check,
+  .landing-page .mku-bars span,
+  .landing-page .mku-line-path,
+  .landing-page .mku-dot,
+  .landing-page .mku-resc-particles span,
+  .landing-page .mku-resc-pill,
+  .landing-page .mku-resc-list li,
+  .landing-page .mku-resc-btn::after { animation: none; }
+}

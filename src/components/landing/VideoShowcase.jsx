@@ -2,6 +2,7 @@ import { ScanFace } from 'lucide-react';
 import ShowcaseCard from '@/components/landing/ShowcaseCard';
 import { showcaseItems } from '@/components/landing/showcaseItems';
 import '@/components/landing/showcase.css';
+import '@/components/landing/mockups/mockups.css';
 
 export default function VideoShowcase() {
   return (
