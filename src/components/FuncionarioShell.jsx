@@ -1,12 +1,13 @@
 import { NavLink, Navigate, Outlet } from 'react-router-dom';
-import { FileText, Home, LogOut } from 'lucide-react';
+import { CalendarDays, FileText, Home, LogOut } from 'lucide-react';
 import { base44 } from '@/api/base44Client';
 import { BrandInline, Initials } from '@/components/Brand';
 import { useMeuFuncionario } from '@/hooks/useMeuFuncionario';
 
-// Barra inferior do funcionário: só Início e Holerite.
+// Barra inferior do funcionário: Início, Rotina e Holerite.
 const ABAS = [
   { to: '/meu/colaborador', label: 'Início', icon: Home },
+  { to: '/meu/rotina', label: 'Rotina', icon: CalendarDays },
   { to: '/meu-holerite', label: 'Holerite', icon: FileText },
 ];
 

@@ -75,7 +75,15 @@ export default function PunchPanel({ employee, defaultKind = 'entrada' }) {
       });
       queryClient.invalidateQueries({ queryKey: ['timeEntries'] });
     } catch (e) {
-      setResult({ accepted: false, reason: e?.response?.data?.error || 'Não foi possível registrar o ponto.' });
+      const motivo = e?.response?.data?.error || '';
+      const rostoNaoReconhecido =
+        /rosto|face|reconhec|confian|match|semelh/i.test(motivo) || e?.code === 'face_not_recognized';
+      setResult({
+        accepted: false,
+        reason: rostoNaoReconhecido
+          ? 'Rosto não reconhecido, tente novamente.'
+          : motivo || 'Não foi possível registrar o ponto.',
+      });
     } finally {
       setBusy(false);
     }

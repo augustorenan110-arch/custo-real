@@ -9,8 +9,8 @@ const hora = (iso) => new Date(iso).toLocaleTimeString('pt-BR').slice(0, 5);
 
 const KIND_LABEL = {
   entrada: 'Entrada',
-  intervalo_inicio: 'Início do intervalo',
-  intervalo_fim: 'Fim do intervalo',
+  intervalo_inicio: 'Almoço',
+  intervalo_fim: 'Retorno',
   saida: 'Saída',
 };
 const ORDEM = ['entrada', 'intervalo_inicio', 'intervalo_fim', 'saida'];

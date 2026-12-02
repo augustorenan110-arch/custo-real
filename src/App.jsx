@@ -44,6 +44,7 @@ import FuncionarioCriarConta from './pages/FuncionarioCriarConta';
 import FuncionarioRecuperarSenha from './pages/FuncionarioRecuperarSenha';
 import MeuInicio from './pages/MeuInicio';
 import MeuRouter from './pages/MeuRouter';
+import MeuRotina from './pages/MeuRotina';
 import MeuHolerite from './pages/MeuHolerite';
 import Indicacao from './pages/Indicacao';
 import ProtectedRoute from './components/ProtectedRoute';
@@ -125,6 +126,7 @@ const AuthenticatedApp = () => {
         {/* Ambiente do funcionário: só Início e Holerite. */}
         <Route element={<FuncionarioShell />}>
           <Route path="/meu/colaborador" element={<MeuInicio />} />
+          <Route path="/meu/rotina" element={<MeuRotina />} />
           <Route path="/meu-holerite" element={<MeuHolerite />} />
         </Route>
       </Route>

@@ -1,6 +1,6 @@
 import { useMemo, useState } from 'react';
 import { useQuery } from '@tanstack/react-query';
-import { FileText, Loader2 } from 'lucide-react';
+import { FileText, Loader2, Clock } from 'lucide-react';
 import { base44 } from '@/api/base44Client';
 import { useMeuFuncionario } from '@/hooks/useMeuFuncionario';
 import { useCompany } from '@/hooks/useHr';
@@ -10,6 +10,11 @@ import { holeritePdf } from '@/lib/holerite';
 import HoleriteRow from '@/components/funcionario/HoleriteRow';
 
 const mesDe = (d) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}`;
+
+const mesLabel = (mes) => {
+  const [ano, m] = String(mes).split('-').map(Number);
+  return new Date(ano, m - 1, 1).toLocaleDateString('pt-BR', { month: 'long', year: 'numeric' });
+};
 
 /** Últimos 12 meses (ou desde a admissão, se for mais recente), do mais novo ao mais antigo. */
 function mesesDisponiveis(admissao) {
@@ -102,6 +107,10 @@ export default function MeuHolerite() {
     );
   }
 
+  const mesAtualCal = new Date().toISOString().slice(0, 7);
+  const lancadas = linhas.filter((l) => l.mes !== mesAtualCal);
+  const corrente = linhas.find((l) => l.mes === mesAtualCal);
+
   return (
     <div className="space-y-4">
       <div>
@@ -113,8 +122,21 @@ export default function MeuHolerite() {
         </p>
       </div>
 
+      {/* Mês corrente: só disponível quando a empresa lança a folha. */}
+      {corrente && (
+        <div className="glass flex items-center gap-3 rounded-2xl border border-warning/30 p-4">
+          <span className="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-warning/15 text-warning">
+            <Clock className="h-5 w-5" strokeWidth={1.8} />
+          </span>
+          <div className="min-w-0 flex-1">
+            <div className="truncate font-medium capitalize">{mesLabel(corrente.mes)}</div>
+            <div className="text-xs text-muted-foreground">Aguardando lançamento da empresa</div>
+          </div>
+        </div>
+      )}
+
       <div className="grid gap-3">
-        {linhas.map((l) => (
+        {lancadas.map((l) => (
           <HoleriteRow
             key={l.mes}
             mes={l.mes}
