@@ -6,13 +6,20 @@ import { useMemo } from 'react';
 export default function HeroBackdrop() {
   const particulas = useMemo(
     () =>
-      Array.from({ length: 14 }, () => ({
-        left: Math.random() * 100,
-        size: 1 + Math.random() * 2.4,
-        delay: Math.random() * 8,
-        dur: 9 + Math.random() * 8,
-        op: 0.18 + Math.random() * 0.3,
-      })),
+      Array.from({ length: 22 }, () => {
+        const cores = ['#22d3ee', '#2563eb', '#00FFB8'];
+        return {
+          left: Math.random() * 100,
+          size: 1.5 + Math.random() * 3.5,
+          delay: Math.random() * 9,
+          dur: 11 + Math.random() * 10,
+          drift: (Math.random() - 0.5) * 40,
+          op: 0.25 + Math.random() * 0.45,
+          cor: cores[Math.floor(Math.random() * cores.length)],
+          twinkle: 2.5 + Math.random() * 3,
+          startBottom: Math.random() * 30,
+        };
+      }),
     [],
   );
 
@@ -80,15 +87,40 @@ export default function HeroBackdrop() {
         />
       </svg>
 
-      {/* Partículas tecnológicas */}
+      {/* Partículas tecnológicas sofisticadas */}
       {particulas.map((p, i) => (
         <motion.span
           key={i}
-          className="absolute bottom-0 rounded-full bg-cyan-300"
-          style={{ left: `${p.left}%`, width: p.size, height: p.size, opacity: p.op }}
-          animate={{ y: [0, -260], opacity: [0, p.op, 0] }}
-          transition={{ duration: p.dur, delay: p.delay, repeat: Infinity, ease: 'easeOut' }}
-        />
+          className="absolute rounded-full"
+          style={{
+            left: `${p.left}%`,
+            bottom: `${p.startBottom}%`,
+            width: p.size,
+            height: p.size,
+            background: p.cor,
+            boxShadow: `0 0 ${p.size * 3}px ${p.size}px ${p.cor}`,
+          }}
+          animate={{
+            y: [0, -300],
+            x: [0, p.drift, 0],
+            opacity: [0, p.op, p.op, 0],
+            scale: [0.6, 1.2, 0.8, 1],
+          }}
+          transition={{
+            duration: p.dur,
+            delay: p.delay,
+            repeat: Infinity,
+            ease: 'easeOut',
+            times: [0, 0.3, 0.7, 1],
+          }}
+        >
+          <motion.span
+            className="block h-full w-full rounded-full"
+            style={{ background: p.cor }}
+            animate={{ opacity: [0.4, 1, 0.4] }}
+            transition={{ duration: p.twinkle, repeat: Infinity, ease: 'easeInOut' }}
+          />
+        </motion.span>
       ))}
     </div>
   );

@@ -166,16 +166,34 @@ export default function LaptopMockup({ className = '' }) {
       transition={{ duration: 7, repeat: Infinity, ease: 'easeInOut' }}
       whileHover={{ y: -13 }}
     >
-      {/* Glow backdrop */}
-      <div className="absolute -inset-8 rounded-[2.5rem] bg-primary/20 blur-3xl" />
-      <div className="absolute -inset-4 rounded-[2rem] bg-cyan-500/10 blur-2xl" />
+      {/* Glow backdrop em camadas */}
+      <div className="absolute -inset-10 rounded-[3rem] bg-primary/15 blur-3xl" />
+      <div className="absolute -inset-6 rounded-[2.5rem] bg-cyan-500/12 blur-3xl" />
+      <div className="absolute -inset-3 rounded-[2rem] bg-emerald-400/8 blur-2xl" />
+      <motion.div
+        className="absolute -inset-6 rounded-[2.5rem] bg-cyan-400/10 blur-3xl"
+        animate={{ opacity: [0.4, 0.75, 0.4] }}
+        transition={{ duration: 6, repeat: Infinity, ease: 'easeInOut' }}
+      />
 
       {/* Laptop lid (3D tilt) */}
       <motion.div
         className="relative rounded-2xl border border-white/15 bg-gradient-to-b from-[#0c1426] to-[#070d1c] p-2.5 shadow-[0_40px_90px_-28px_rgba(37,99,235,0.6)]"
         style={{ transformStyle: 'preserve-3d', transform: 'rotateX(6deg)' }}
       >
-        <div className="overflow-hidden rounded-xl border border-cyan-400/20 bg-[#0a1020]">
+        <div className="relative overflow-hidden rounded-xl border border-cyan-400/25 bg-[#0a1020] shadow-[inset_0_0_30px_rgba(34,211,238,0.10)]">
+          {/* Brilho de emissão da tela */}
+          <motion.div
+            className="pointer-events-none absolute inset-0 z-20 rounded-xl"
+            style={{ boxShadow: 'inset 0 0 24px 2px rgba(34,211,238,0.12)' }}
+            animate={{ opacity: [0.5, 0.9, 0.5] }}
+            transition={{ duration: 5, repeat: Infinity, ease: 'easeInOut' }}
+          />
+          {/* Vignette interna */}
+          <div
+            className="pointer-events-none absolute inset-0 z-20 rounded-xl"
+            style={{ boxShadow: 'inset 0 0 60px 12px rgba(5,10,20,0.65)' }}
+          />
           <div className="flex items-center gap-1.5 border-b border-white/10 bg-[#0c1426] px-3 py-1.5">
             <span className="h-2 w-2 rounded-full bg-rose-400/70" />
             <span className="h-2 w-2 rounded-full bg-amber-300/70" />
