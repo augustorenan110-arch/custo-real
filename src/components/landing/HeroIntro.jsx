@@ -11,8 +11,8 @@ export default function HeroIntro({ startTo }) {
       </span>
       <h1 className="landing-hero-title font-tech mx-auto mt-7 max-w-2xl text-4xl font-extrabold tracking-tight sm:text-5xl lg:text-[60px]">
         <motion.span
-          className="text-primary"
-          animate={{ textShadow: ['0 0 0 rgba(37,99,235,0)', '0 0 18px rgba(0,255,184,0.30)', '0 0 0 rgba(37,99,235,0)'] }}
+          className="text-white"
+          animate={{ textShadow: ['0 0 0 rgba(255,255,255,0)', '0 0 16px rgba(255,255,255,0.25)', '0 0 0 rgba(255,255,255,0)'] }}
           transition={{ duration: 5, repeat: Infinity, ease: 'easeInOut' }}
         >
           Gestão inteligente. Controle total da sua empresa.
