@@ -9,7 +9,7 @@ export default function HeroIntro({ startTo }) {
         100% Web • Sem download • Plataforma 100% segura
       </span>
       <h1 className="landing-hero-title font-tech mx-auto mt-7 max-w-2xl text-4xl font-extrabold tracking-tight sm:text-5xl lg:text-[60px]">
-        Custo Real - Gestão inteligente. Controle total da sua empresa.
+        Custo Real - <span className="text-primary">Gestão inteligente. Controle total da sua empresa.</span>
       </h1>
       <p className="mx-auto mt-6 max-w-xl text-lg leading-relaxed text-muted-foreground sm:text-xl">
         Gestão de Pessoas e Custos com Inteligência Artificial — acesse de qualquer computador ou celular, sem instalar nada.
