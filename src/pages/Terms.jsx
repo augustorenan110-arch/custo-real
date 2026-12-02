@@ -36,7 +36,7 @@ const sections = [
       'Teste gratuito: 7 dias de acesso ao plano PREMIUM, sem cobrança. Ao final, o acesso às funções do plano é bloqueado até a contratação.',
       'STARTER: R$ 29,90 por mês ou R$ 297 por ano, até 10 colaboradores e 1.000 batidas por mês.',
       'PREMIUM: R$ 59,90 por mês ou R$ 597 por ano (oferta de R$ 497 vitalício quando disponível), colaboradores e batidas ilimitados, rescisão, ranking de custo real e exportação contábil.',
-      'As assinaturas contratadas pelo site ou pelo aplicativo são processadas por provedor de pagamentos (Stripe) e/ou pelas lojas Apple App Store e Google Play, com renovação automática até o cancelamento.',
+      'As assinaturas contratadas pelo site são processadas por provedor de pagamentos (Stripe), com renovação automática até o cancelamento.',
       'Cancelamento: pode ser feito a qualquer momento; o acesso permanece até o fim do período já pago. Não há reembolso proporcional de períodos em curso, salvo exigência legal ou política da loja.',
       'Preços podem ser reajustados, com aviso prévio de 30 dias, sem afetar o ciclo já pago.',
     ],

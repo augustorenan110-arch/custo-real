@@ -1,6 +1,6 @@
 import HeroIntro from '@/components/landing/HeroIntro';
 import HeroCalculator from '@/components/landing/HeroCalculator';
-import PhoneMockup from '@/components/landing/PhoneMockup';
+import LaptopMockup from '@/components/landing/LaptopMockup';
 
 export default function HeroSection({ startTo, panelTo }) {
   return (
@@ -8,7 +8,7 @@ export default function HeroSection({ startTo, panelTo }) {
       <HeroIntro startTo={startTo} />
       <div className="min-w-0 space-y-10">
         <HeroCalculator panelTo={panelTo} />
-        <PhoneMockup />
+        <LaptopMockup />
       </div>
     </section>
   );

@@ -166,9 +166,8 @@ export default function Planos() {
       </div>
 
       <p className="text-center text-[11px] leading-relaxed text-muted-foreground">
-        Pagamento processado pelo Stripe. Ao assinar pelo aplicativo das lojas, a cobrança é feita pela Apple App
-        Store ou Google Play (RevenueCat), com os mesmos identificadores de produto. Cancelamento a qualquer
-        momento; o acesso segue até o fim do período pago.
+        Pagamento processado pelo Stripe, direto pelo site. Cancelamento a qualquer momento; o acesso segue até
+        o fim do período pago. 100% web — funciona no navegador, sem baixar nada.
       </p>
     </div>
   );

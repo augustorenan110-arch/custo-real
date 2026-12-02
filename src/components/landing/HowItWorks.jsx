@@ -1,21 +1,21 @@
 import { motion } from 'framer-motion';
-import { UserPlus, ScanFace, LayoutDashboard } from 'lucide-react';
+import { CreditCard, MailCheck, Globe } from 'lucide-react';
 
 const STEPS = [
   {
-    icon: UserPlus,
-    title: 'Cadastre o funcionário e o salário em 30 segundos',
-    text: 'Nome, cargo, salário e data de admissão. O Custo Real já calcula FGTS, 13º, férias e o custo de demissão.',
+    icon: CreditCard,
+    title: 'Assine em 2 minutos',
+    text: 'Escolha o plano, pague pelo site e pronto. Sem cartão no início — 7 dias grátis no PREMIUM.',
   },
   {
-    icon: ScanFace,
-    title: 'O funcionário bate o ponto facial pelo celular',
-    text: 'Sem relógio de ponto, sem catraca, sem papel. Prova de vida, GPS e cerca virtual validam cada batida.',
+    icon: MailCheck,
+    title: 'Receba seu acesso',
+    text: 'Mandamos seu login e senha por e-mail/WhatsApp. Acesse pelo botão Entrar no site ou no seu link.',
   },
   {
-    icon: LayoutDashboard,
-    title: 'O painel mostra o custo real e o custo de demitir cada um',
-    text: 'Ranking atualizado todo dia e alerta quando alguém fica caro. Você decide com o número na tela.',
+    icon: Globe,
+    title: 'Use direto no navegador',
+    text: 'Abra no computador para gerir a folha e no celular para o ponto facial. 100% web, sem instalar nada.',
   },
 ];
 

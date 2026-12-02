@@ -1,56 +1,23 @@
-import { motion } from 'framer-motion';
-import { Check } from 'lucide-react';
-import { toast } from '@/components/ui/use-toast';
-import AnimatedIcon from '@/components/ui/AnimatedIcon';
+import { Check, Globe } from 'lucide-react';
 
-const LOJAS = [
-  {
-    nome: 'Google Play',
-    alt: 'Disponível no Google Play',
-    src: 'https://upload.wikimedia.org/wikipedia/commons/7/78/Google_Play_Store_badge_EN.svg',
-    aviso: 'App Android em homologação, use a versão web que já tem ponto facial',
-  },
-  {
-    nome: 'App Store',
-    alt: 'Baixar na App Store',
-    src: 'https://upload.wikimedia.org/wikipedia/commons/3/3c/Download_on_the_App_Store_Badge.svg',
-    aviso: 'App iOS em homologação, use a versão web que já tem ponto facial',
-  },
-];
-
+/** Bloco "100% Web": o Custo Real roda no navegador, sem baixar nada. */
 export default function StoreButtons() {
   return (
-    <section className="lazy-section mx-auto max-w-3xl px-5 py-12 text-center sm:px-8">
-      <h2 className="font-tech text-xl font-bold sm:text-2xl">Baixe o app e faça ponto facial</h2>
-      <div className="mt-6 flex flex-col items-center gap-4 sm:flex-row sm:justify-center">
-        {LOJAS.map((loja) => (
-          <motion.a
-            key={loja.nome}
-            href="#"
-            title={loja.alt}
-            whileHover={{ scale: 1.05 }}
-            onClick={(e) => {
-              e.preventDefault();
-              toast({ title: 'Em breve', description: loja.aviso });
-            }}
-            className="block w-[180px] shrink-0"
-          >
-            <img
-              src={loja.src}
-              alt={loja.alt}
-              loading="lazy"
-              className="h-14 w-[180px] rounded-lg object-contain"
-            />
-            <span className="mt-2 inline-flex items-center gap-1.5 rounded-full border border-[#22C55E]/40 bg-[#052e16] px-2.5 py-1 text-left text-[10px] font-semibold text-[#22C55E]">
-              <AnimatedIcon icon={Check} size={16} color="#22C55E" />
-              FUNCIONANDO 100% NO NAVEGADOR - Ponto facial + GPS
-            </span>
-          </motion.a>
-        ))}
+    <section className="mx-auto max-w-3xl px-5 py-10 text-center sm:px-8">
+      <div className="mx-auto inline-flex max-w-full items-center justify-center gap-3 rounded-2xl border border-success/30 bg-success/10 px-5 py-4 text-left">
+        <span className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-success/20 text-success">
+          <Globe className="h-5 w-5" />
+        </span>
+        <div className="min-w-0">
+          <p className="break-words text-sm font-bold leading-snug text-foreground">
+            100% Web — Sem download
+          </p>
+          <p className="mt-0.5 inline-flex flex-wrap items-center gap-1.5 text-xs text-foreground/70">
+            <Check className="h-3.5 w-3.5 text-success" />
+            Funciona direto no navegador, sem precisar baixar nada
+          </p>
+        </div>
       </div>
-      <p className="mt-5 text-xs text-muted-foreground">
-        Ou continue usando no navegador com ponto facial e GPS funcionando 100%
-      </p>
     </section>
   );
 }

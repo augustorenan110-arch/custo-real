@@ -41,7 +41,7 @@ export default function Login() {
     <AuthLayout
       icon={LogIn}
       title="Bem-vindo de volta"
-      subtitle="Entre na sua conta do Custo Real RH IA"
+      subtitle="Acesse de qualquer computador ou celular, sem instalar nada"
       footer={
         <>
           Ainda não tem conta?{" "}

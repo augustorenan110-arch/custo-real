@@ -5,8 +5,8 @@ import LegalPage from '@/components/legal/LegalPage';
 const steps = [
   {
     icon: Settings,
-    title: 'Pelo aplicativo (imediato)',
-    body: 'Entre com a sua conta, abra Configurações → Privacidade e Dados e toque em "Excluir minha conta e biometria facial". Digite EXCLUIR para confirmar.',
+    title: 'Pelo sistema (imediato)',
+    body: 'Abra o sistema no navegador, entre com a sua conta, vá em Configurações → Privacidade e Dados e clique em "Excluir minha conta e biometria facial". Digite EXCLUIR para confirmar.',
   },
   {
     icon: Mail,

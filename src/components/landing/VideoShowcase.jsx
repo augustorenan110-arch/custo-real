@@ -34,7 +34,7 @@ export default function VideoShowcase() {
             Seu navegador não suporta a reprodução de vídeos.
           </video>
         </div>
-        <p className="mt-3 text-center text-xs text-muted-foreground">Vídeo de apresentação do aplicativo Custo Real.</p>
+        <p className="mt-3 text-center text-xs text-muted-foreground">Vídeo de apresentação do sistema Custo Real.</p>
       </div>
       <div className="pg2-section mt-10">
         <ul className="pg2-grid">

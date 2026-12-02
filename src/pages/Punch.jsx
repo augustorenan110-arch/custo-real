@@ -39,7 +39,8 @@ export default function Punch() {
           <Clock className="h-6 w-6 text-primary" /> Ponto facial
         </h1>
         <p className="text-sm text-muted-foreground">
-          Tire uma selfie. A IA compara com a sua foto de referência e registra entrada ou saída.
+          Abra o link no navegador do celular e aponte o rosto para a câmera. A IA compara com a sua foto de
+          referência e registra entrada ou saída.
         </p>
       </div>
 

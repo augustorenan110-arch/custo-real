@@ -41,7 +41,7 @@ const sections = [
   },
   {
     title: '6. Localização: somente na batida',
-    body: 'A localização é lida apenas no instante em que o colaborador toca em "Registrar ponto", para comprovar que ele está na unidade. Não há rastreamento contínuo, em segundo plano, fora do horário de trabalho nem durante o uso do aplicativo. A permissão utilizada é do tipo "somente durante o uso" (When In Use).',
+    body: 'A localização é lida apenas no instante em que o colaborador toca em "Registrar ponto", para comprovar que ele está na unidade. Não há rastreamento contínuo, em segundo plano, fora do horário de trabalho nem durante o uso do sistema. A permissão utilizada é do tipo "somente durante o uso" (When In Use).',
   },
   {
     title: '7. Segurança da informação',
@@ -65,7 +65,7 @@ const sections = [
     title: '10. Direito de exclusão total',
     body: 'O titular pode excluir permanentemente a conta e a biometria facial, em 3 passos:',
     bullets: [
-      'Abra o aplicativo e entre com a sua conta.',
+      'Abra o sistema no navegador e entre com a sua conta.',
       'Vá em Configurações → Privacidade e Dados.',
       'Toque em "Excluir minha conta e biometria facial", digite EXCLUIR e confirme.',
       'Alternativa por e-mail: escreva para dpo@custoreal.com.br com o assunto "Exclusão de dados" e o pedido é atendido em até 48 horas.',
