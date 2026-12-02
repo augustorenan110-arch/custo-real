@@ -132,7 +132,7 @@ function Dashboard() {
           </span>
         </div>
         <p className="text-lg font-bold text-cost-tech">
-          <CountUp value={CAMPANHA.total} prefix="R$ " decimals={2} />
+          <CountUp value={CAMPANHA.total} prefix="R$ " decimals={2} loop duration={2} />
         </p>
         <div className="mt-1 h-12">
           <AreaChart />
@@ -147,9 +147,8 @@ function Dashboard() {
               <div className="mt-1 h-1.5 overflow-hidden rounded-full bg-white/10">
                 <motion.div
                   className="h-full rounded-full bg-gradient-to-r from-primary to-cyan-400"
-                  initial={{ width: 0 }}
-                  animate={{ width: `${pct}%` }}
-                  transition={{ duration: 1.2, delay: 0.2 * i, ease: 'easeOut' }}
+                  animate={{ width: [0, `${pct}%`, `${pct}%`, 0] }}
+                  transition={{ duration: 4, delay: 0.2 * i, times: [0, 0.35, 0.85, 1], repeat: Infinity, ease: 'easeInOut' }}
                 />
               </div>
             </div>
@@ -194,6 +193,7 @@ export default function LaptopMockup({ className = '' }) {
       style={{ perspective: 1400 }}
       animate={inView ? { y: [0, -10, 0] } : { y: 0 }}
       transition={{ duration: 7, repeat: Infinity, ease: 'easeInOut' }}
+      whileHover={{ y: -13 }}
     >
       {/* Glow backdrop */}
       <div className="absolute -inset-8 rounded-[2.5rem] bg-primary/20 blur-3xl" />
@@ -215,8 +215,25 @@ export default function LaptopMockup({ className = '' }) {
               app.custoreal.com.br/painel
             </span>
           </div>
-          <div className="h-[336px]">
+          <div className="relative h-[336px] overflow-hidden">
             <Dashboard />
+            {/* Cursor simulando uso */}
+            <motion.svg
+              className="pointer-events-none absolute left-0 top-0 h-full w-full"
+              viewBox="0 0 300 280"
+              initial={{ opacity: 0.9 }}
+              animate={{ x: [40, 180, 120, 220, 40], y: [60, 120, 200, 90, 60] }}
+              transition={{ duration: 9, repeat: Infinity, ease: 'easeInOut' }}
+            >
+              <path d="M0 0 L0 14 L4 10 L7 16 L9 15 L6 9 L11 9 Z" fill="#ffffff" stroke="#22d3ee" strokeWidth="0.8" />
+            </motion.svg>
+            {/* Reflexo de luz passando na tela */}
+            <motion.div
+              className="pointer-events-none absolute inset-0"
+              style={{ background: 'linear-gradient(115deg, transparent 35%, rgba(255,255,255,0.10) 50%, transparent 65%)' }}
+              animate={{ x: ['-30%', '130%'] }}
+              transition={{ duration: 5, repeat: Infinity, ease: 'easeInOut', repeatDelay: 4 }}
+            />
           </div>
         </div>
       </motion.div>
