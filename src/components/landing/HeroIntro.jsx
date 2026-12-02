@@ -9,13 +9,20 @@ export default function HeroIntro({ startTo }) {
         <ShieldCheck className="h-4 w-4 shrink-0" aria-hidden="true" />
         100% Web • Sem download • Plataforma 100% segura
       </span>
-      <h1 className="landing-hero-title font-tech mx-auto mt-7 max-w-2xl text-4xl font-extrabold tracking-tight sm:text-5xl lg:text-[60px]">
+      <h1 className="landing-hero-title font-tech mx-auto mt-7 max-w-2xl text-4xl font-extrabold tracking-tight text-white sm:text-5xl lg:text-[60px]">
         <motion.span
           className="text-white"
           animate={{ textShadow: ['0 0 0 rgba(255,255,255,0)', '0 0 16px rgba(255,255,255,0.25)', '0 0 0 rgba(255,255,255,0)'] }}
           transition={{ duration: 5, repeat: Infinity, ease: 'easeInOut' }}
         >
-          Gestão inteligente. Controle total da sua empresa.
+          Custo Real - Gestão inteligente.
+        </motion.span>{' '}
+        <motion.span
+          className="text-primary"
+          animate={{ textShadow: ['0 0 0 rgba(37,99,235,0)', '0 0 18px rgba(37,99,235,0.45)', '0 0 0 rgba(37,99,235,0)'] }}
+          transition={{ duration: 5, repeat: Infinity, ease: 'easeInOut' }}
+        >
+          Controle total da sua empresa.
         </motion.span>
       </h1>
       <p className="mx-auto mt-6 max-w-xl text-lg leading-relaxed text-muted-foreground sm:text-xl">
